@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self';font-src 'self';img-src 'self';script-src 'self';connect-src https://vckziwkybznfnacfoccg.supabase.co;base-uri 'none';form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Excluir a conta do Folio</title>
+<meta name="description" content="Exclua sua conta de leitor do aplicativo Folio e os dados dela.">
+<link rel="icon" href="icone.png">
+<link rel="stylesheet" href="pagina.css">
+</head>
+<body>
+<header><a href="./" aria-label="Folio: página inicial"><svg viewBox="0 0 318.8 100" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M302.2 99.6C290.9 97.7 286.4 85.6 294.0 77.7C300.7 70.8 313.2 72.5 317.2 80.7C322.0 90.5 313.2 101.5 302.2 99.6zM100.2 99.2C79.2 95.3 65.8 77.8 68.9 58.5C72.5 36.4 97.2 22.8 121.5 29.4C153.8 38.3 158.3 80.5 128.5 95.5C121.2 99.1 108.8 100.7 100.2 99.2zM243.7 99.4C206.4 93.6 198.2 48.0 231.6 32.1C255.9 20.6 284.9 32.7 289.8 56.4C293.9 76.7 280.4 95.4 258.9 99.1C256.0 99.6 246.1 99.8 243.7 99.4zM0.0 51.9L0.0 5.8L34.6 5.9L69.1 6.0L69.2 16.1L69.3 26.3L47.2 26.4L25.1 26.5L25.1 35.1L25.1 43.7L44.7 43.8L64.3 43.9L64.3 53.4L64.3 63.0L44.6 63.1L24.9 63.1L24.9 80.5L24.9 98.0L12.5 98.0L0.0 98.0L0.0 51.9zM152.9 49.0L152.9 0.0L165.2 -0.0L177.5 -0.0L177.4 48.9L177.3 97.8L165.1 97.9L152.9 98.0L152.9 49.0zM183.3 64.7L183.3 31.4L195.4 31.4L207.5 31.4L207.4 64.6L207.3 97.8L195.3 97.9L183.3 98.0L183.3 64.7zM113.0 80.0C128.7 75.3 129.1 52.7 113.6 47.7C102.5 44.2 91.8 52.1 91.8 63.9C91.8 75.4 102.1 83.2 113.0 80.0zM255.3 79.9C272.1 74.7 270.2 49.3 252.8 47.1C240.8 45.6 232.0 55.2 234.2 67.4C235.9 77.0 245.8 82.8 255.3 79.9zM191.6 25.1C185.3 23.0 182.1 18.9 182.1 13.0C182.1 5.4 187.8 0.2 196.2 0.2C214.1 0.2 214.3 24.9 196.4 25.5C194.2 25.6 192.5 25.4 191.6 25.1z"/></svg></a></header>
+<main>
+<h1>Excluir a conta do Folio</h1>
+<p>Use esta página para apagar sua conta de leitor do aplicativo Folio e os dados ligados a ela. Não é preciso ter o app instalado.</p>
+<form class="caixa" id="form" novalidate>
+<label>E-mail da conta<input name="email" type="email" autocomplete="username" inputmode="email" required></label>
+<label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+<label class="ck"><input name="certeza" type="checkbox" required><span>Entendo que a conta e os dados dela serão apagados sem volta.</span></label>
+<p class="erro" id="erro" role="alert"></p>
+<button id="botao" type="submit" disabled>Excluir minha conta</button>
+<noscript><p class="nota">Para usar o formulário, ative o JavaScript ou peça a exclusão por e-mail, abaixo.</p></noscript>
+</form>
+<div class="caixa" id="feito" role="status" tabindex="-1" hidden><h2 class="feito">Conta excluída</h2><p>O login e os dados de leitura foram apagados do nosso servidor.</p><p class="nota">O que está guardado no seu aparelho continua lá. Para apagar, desinstale o app.</p></div>
+<h2>O que é apagado</h2>
+<ul><li>E-mail e senha da conta.</li><li>Nome e foto de perfil.</li><li>Livros salvos, favoritos, estantes, progresso, destaques, notas, marcadores, metas e histórico guardados no servidor.</li></ul>
+<h2>O que permanece</h2>
+<ul><li>Os dados e os livros baixados no seu aparelho, até você apagá-los ou desinstalar o app.</li><li>Registros técnicos de acesso, por um período limitado, com o provedor do servidor, por segurança.</li></ul>
+<h2>Esqueceu a senha?</h2>
+<p><a href="mailto:folioapp.support62@gmail.com?subject=Excluir%20minha%20conta%20do%20Folio&body=Pe%C3%A7o%20a%20exclus%C3%A3o%20da%20minha%20conta%20do%20Folio%20e%20dos%20dados%20dela.%0A%0AE-mail%20da%20conta%3A%20">Peça a exclusão por e-mail</a>, escrevendo do endereço cadastrado para <a href="mailto:folioapp.support62@gmail.com">folioapp.support62@gmail.com</a>.</p>
+<h2>Pelo aplicativo</h2>
+<p>Abra o Folio, toque em Configurações, depois em Conta e em Excluir conta. Para apagar só o histórico de leitura, sem excluir a conta, use Configurações, Privacidade.</p>
+<p>Saiba mais na <a href="privacidade.html">política de privacidade</a>.</p>
+</main>
+<footer><a href="privacidade.html">Política de privacidade</a><a href="excluir-conta.html">Excluir conta</a><a href="mailto:folioapp.support62@gmail.com">Contato</a></footer>
+<script src="config.js"></script>
+<script src="excluir.js"></script>
+</body>
+</html>
