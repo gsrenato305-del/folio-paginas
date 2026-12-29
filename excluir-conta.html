@@ -23,9 +23,11 @@
 <button id="botao" type="submit" disabled>Excluir minha conta</button>
 <noscript><p class="nota">Para usar o formulário, ative o JavaScript ou peça a exclusão por e-mail, abaixo.</p></noscript>
 </form>
+<div class="caixa" id="google" hidden><h2>Entra com o Google?</h2><p>Se a sua conta não tem senha, entre com o Google. Você ainda vai confirmar antes de excluir.</p><p class="erro" id="gerro" role="alert"></p><button class="sec" id="gbotao" type="button">Continuar com o Google</button></div>
+<div class="caixa" id="gconta" tabindex="-1" hidden><h2>Confirme a exclusão</h2><p>Conta: <b id="gemail"></b></p><label class="ck"><input id="gcerteza" type="checkbox"><span>Entendo que a conta e os dados dela serão apagados sem volta.</span></label><p class="erro" id="gcerro" role="alert"></p><button id="gexcluir" type="button">Excluir minha conta</button></div>
 <div class="caixa" id="feito" role="status" tabindex="-1" hidden><h2 class="feito">Conta excluída</h2><p>O login e os dados de leitura foram apagados do nosso servidor.</p><p class="nota">O que está guardado no seu aparelho continua lá. Para apagar, desinstale o app.</p></div>
 <h2>O que é apagado</h2>
-<ul><li>E-mail e senha da conta.</li><li>Nome e foto de perfil.</li><li>Livros salvos, favoritos, estantes, progresso, destaques, notas, marcadores, metas e histórico guardados no servidor.</li></ul>
+<ul><li>E-mail e senha da conta, e a ligação com a sua Conta Google, se você usou essa entrada.</li><li>Nome e foto de perfil.</li><li>Livros salvos, favoritos, estantes, progresso, destaques, notas, marcadores, metas e histórico guardados no servidor.</li></ul>
 <h2>O que permanece</h2>
 <ul><li>Os dados e os livros baixados no seu aparelho, até você apagá-los ou desinstalar o app.</li><li>Registros técnicos de acesso, por um período limitado, com o provedor do servidor, por segurança.</li></ul>
 <h2>Esqueceu a senha?</h2>
