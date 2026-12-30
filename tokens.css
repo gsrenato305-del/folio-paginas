@@ -1,0 +1,58 @@
+/* Folio — sistema de design: cores, letras, medidas, sombras, vidro e movimento.
+   Tudo o que aparece no app usa estes valores. O tema vem de <html data-theme="light|dark">, decidido em js/interface.js.
+   [data-tom] aplica o mesmo conjunto a uma parte da tela: os controles do leitor seguem o fundo escolhido para a leitura. */
+:root{
+  /* letras */
+  --ff:'Inter',system-ui,sans-serif;--fs:'Tinos','Times New Roman',serif;
+  --t-mini:.6875rem;--t-peq:.8125rem;--t-base:.9375rem;--t-med:1.0625rem;--t-gr:1.375rem;--t-tit:min(15.2cqw,4.25rem);
+  /* espaços e raios */
+  --e1:.25rem;--e2:.5rem;--e3:.75rem;--e4:1rem;--e5:1.5rem;--e6:2rem;--e7:3rem;--lado:1.5rem;
+  --r1:.1875rem;--r2:.75rem;--r3:1.25rem;--r4:1.75rem;--rp:99px;
+  /* controles */
+  --alvo:2.875rem;--dock:3.75rem;
+  /* movimento */
+  --d1:.18s;--d2:.34s;--d3:.52s;--sai:cubic-bezier(.22,1,.36,1);--mola:cubic-bezier(.32,.72,0,1);
+  /* barras do sistema: preenchidas pelo Capacitor no Android; no navegador vale o env() */
+  --st:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sb:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));
+  --sl:var(--safe-area-inset-left,env(safe-area-inset-left,0px));--sr:var(--safe-area-inset-right,env(safe-area-inset-right,0px));
+}
+:root,[data-tom=claro]{
+  color-scheme:light;
+  --bg:#eeebe9;--sup:#f9f7f6;--sup2:#e2deda;--tx:#0b0a0a;--tx2:#57524e;--tx3:#6b6561;--lin:rgba(30,20,10,.1);
+  --pri:#070606;--pritx:#fff; /* botão principal */
+  --ctl:#070606;--ctlb:rgba(0,0,0,0);--ctltx:#fff;--ctl2:rgba(255,255,255,.66);--fio:#f1eeec;--fiotx:#0b0a0a; /* cápsulas de controle */
+  --vid:rgba(250,248,247,.62);--vidb:rgba(255,255,255,.7);--vids:1.5; /* vidro */
+  --s1:0 1px 2px rgba(50,35,20,.07),0 6px 16px -6px rgba(50,35,20,.14);--s2:0 2px 6px rgba(50,35,20,.07),0 18px 44px -12px rgba(50,35,20,.28);
+  --sc:0 1px 1px rgba(40,25,10,.16),0 5px 9px -2px rgba(40,25,10,.24),0 14px 22px -10px rgba(40,25,10,.3); /* capa */
+  --veu:rgba(40,34,30,.34);--ok:#2f6b46;--mal:#a2342c;
+}
+:root[data-theme=dark],[data-tom=escuro]{
+  color-scheme:dark;
+  --bg:#12100f;--sup:#1d1a19;--sup2:#2b2725;--tx:#f4f0ed;--tx2:#b3aca6;--tx3:#978f89;--lin:rgba(255,245,235,.11);
+  --pri:#f4f0ed;--pritx:#0b0a0a;
+  --ctl:#2a2624;--ctlb:rgba(255,245,235,.09);--ctltx:#f7f3f0;--ctl2:rgba(255,248,240,.64);--fio:#f1edea;--fiotx:#0b0a0a;
+  --vid:rgba(44,39,37,.6);--vidb:rgba(255,245,235,.13);--vids:1.35;
+  --s1:0 1px 2px rgba(0,0,0,.3),0 8px 20px -6px rgba(0,0,0,.45);--s2:0 2px 8px rgba(0,0,0,.35),0 22px 50px -12px rgba(0,0,0,.7);
+  --sc:0 0 0 .5px rgba(255,245,235,.09),0 6px 12px -2px rgba(0,0,0,.55),0 18px 28px -10px rgba(0,0,0,.65);
+  --veu:rgba(0,0,0,.55);--ok:#8cc7a0;--mal:#f09a90;
+}
+/* Folio Kids: o mesmo sistema com outra paleta. Fica antes do contraste reforçado, que continua valendo por cima */
+:root[data-kids],:root[data-kids] [data-tom=claro]{
+  --bg:#fff3dc;--sup:#fffcf5;--sup2:#fbe2bd;--tx:#2a1d49;--tx2:#5a4a7c;--tx3:#65558a;--lin:rgba(70,40,120,.15);
+  --pri:#5a3cc0;--pritx:#fff;--ctl:#4b31a8;--ctltx:#fff;--ctl2:rgba(255,255,255,.76);--fio:#ffd466;--fiotx:#2a1d49;
+  --vid:rgba(255,250,238,.7);--vidb:rgba(255,255,255,.8);
+  --s1:0 1px 2px rgba(90,50,130,.08),0 6px 16px -6px rgba(90,50,130,.18);--s2:0 2px 6px rgba(90,50,130,.08),0 18px 44px -12px rgba(90,50,130,.32);
+  --veu:rgba(52,34,92,.42);
+}
+:root[data-kids][data-theme=dark],:root[data-kids] [data-tom=escuro]{
+  --bg:#17122e;--sup:#221b41;--sup2:#33295c;--tx:#f8f3ff;--tx2:#c4b9e2;--tx3:#a99dcb;--lin:rgba(225,210,255,.15);
+  --pri:#ffd466;--pritx:#22173f;--ctl:#33295c;--ctlb:rgba(225,210,255,.12);--ctltx:#fff;--ctl2:rgba(240,232,255,.72);--fio:#ffd466;--fiotx:#22173f;
+  --vid:rgba(46,37,84,.68);--vidb:rgba(225,210,255,.16);
+  --s1:0 1px 2px rgba(0,0,0,.3),0 8px 20px -6px rgba(0,0,0,.45);--s2:0 2px 8px rgba(0,0,0,.35),0 22px 50px -12px rgba(0,0,0,.7);
+  --veu:rgba(10,6,28,.62);
+}
+/* contraste reforçado (Configurações → Acessibilidade ou preferência do sistema) */
+:root[data-cont],:root[data-cont] [data-tom=claro]{--tx2:#2c2926;--tx3:#3b3734;--lin:rgba(0,0,0,.42)}
+:root[data-cont][data-theme=dark],:root[data-cont] [data-tom=escuro]{--tx2:#e6e0db;--tx3:#d3ccc6;--lin:rgba(255,255,255,.42);--ctlb:rgba(255,255,255,.4)}
+/* cores dos cartões de gênero, na Pesquisa */
+.a0{--a:#f0a04e}.a1{--a:#5aaee8}.a2{--a:#7fbf8a}.a3{--a:#e58a86}.a4{--a:#a99be0}.a5{--a:#e6c44f}.an{--a:#b9b1aa}

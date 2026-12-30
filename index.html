@@ -2,21 +2,129 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self';font-src 'self';img-src 'self';script-src 'none';connect-src 'none';base-uri 'none';form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self';font-src 'self';script-src 'self';img-src 'self' data: https://vckziwkybznfnacfoccg.supabase.co;connect-src 'self' https://vckziwkybznfnacfoccg.supabase.co;base-uri 'none';form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Folio</title>
-<meta name="description" content="Folio: livros e audiolivros no Android.">
+<meta name="claude:search" content="Site do Folio, aplicativo Android de livros e audiolivros em português. A pessoa percorre a abertura animada do app, explora o catálogo por gênero, autor ou busca, abre a ficha de cada livro e testa os ajustes de leitura. Usa o visual do próprio app: fundo off-white, títulos em serifa, prateleiras de capas e barra flutuante. Página de apresentação, vitrine, landing page.">
+<meta name="description" content="Folio: livros e audiolivros em português, no seu Android. Conheça o aplicativo e explore o catálogo.">
+<meta name="theme-color" content="#eeebe9">
 <link rel="icon" href="icone.png">
-<link rel="stylesheet" href="pagina.css">
+<link rel="preload" href="tinos-400.woff2" as="font" type="font/woff2" crossorigin>
+<script src="tema.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header><a href="./" aria-label="Folio: página inicial"><svg viewBox="0 0 318.8 100" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M302.2 99.6C290.9 97.7 286.4 85.6 294.0 77.7C300.7 70.8 313.2 72.5 317.2 80.7C322.0 90.5 313.2 101.5 302.2 99.6zM100.2 99.2C79.2 95.3 65.8 77.8 68.9 58.5C72.5 36.4 97.2 22.8 121.5 29.4C153.8 38.3 158.3 80.5 128.5 95.5C121.2 99.1 108.8 100.7 100.2 99.2zM243.7 99.4C206.4 93.6 198.2 48.0 231.6 32.1C255.9 20.6 284.9 32.7 289.8 56.4C293.9 76.7 280.4 95.4 258.9 99.1C256.0 99.6 246.1 99.8 243.7 99.4zM0.0 51.9L0.0 5.8L34.6 5.9L69.1 6.0L69.2 16.1L69.3 26.3L47.2 26.4L25.1 26.5L25.1 35.1L25.1 43.7L44.7 43.8L64.3 43.9L64.3 53.4L64.3 63.0L44.6 63.1L24.9 63.1L24.9 80.5L24.9 98.0L12.5 98.0L0.0 98.0L0.0 51.9zM152.9 49.0L152.9 0.0L165.2 -0.0L177.5 -0.0L177.4 48.9L177.3 97.8L165.1 97.9L152.9 98.0L152.9 49.0zM183.3 64.7L183.3 31.4L195.4 31.4L207.5 31.4L207.4 64.6L207.3 97.8L195.3 97.9L183.3 98.0L183.3 64.7zM113.0 80.0C128.7 75.3 129.1 52.7 113.6 47.7C102.5 44.2 91.8 52.1 91.8 63.9C91.8 75.4 102.1 83.2 113.0 80.0zM255.3 79.9C272.1 74.7 270.2 49.3 252.8 47.1C240.8 45.6 232.0 55.2 234.2 67.4C235.9 77.0 245.8 82.8 255.3 79.9zM191.6 25.1C185.3 23.0 182.1 18.9 182.1 13.0C182.1 5.4 187.8 0.2 196.2 0.2C214.1 0.2 214.3 24.9 196.4 25.5C194.2 25.6 192.5 25.4 191.6 25.1z"/></svg></a></header>
-<main>
-<h1>Livros e audiolivros, no mesmo lugar</h1>
-<p>O Folio é um aplicativo de leitura e audição para Android.</p>
-<nav><a href="privacidade.html">Política de privacidade<small>Quais dados o app usa e para quê</small></a><a href="excluir-conta.html">Excluir conta<small>Apagar a conta de leitor e os dados dela</small></a></nav>
+<a class="pula" href="#conteudo">Ir para o conteúdo</a>
+
+<header id="topo">
+  <a href="#inicio" class="marca" aria-label="Folio: início"><svg viewBox="0 0 318.8 100" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M302.2 99.6C290.9 97.7 286.4 85.6 294.0 77.7C300.7 70.8 313.2 72.5 317.2 80.7C322.0 90.5 313.2 101.5 302.2 99.6zM100.2 99.2C79.2 95.3 65.8 77.8 68.9 58.5C72.5 36.4 97.2 22.8 121.5 29.4C153.8 38.3 158.3 80.5 128.5 95.5C121.2 99.1 108.8 100.7 100.2 99.2zM243.7 99.4C206.4 93.6 198.2 48.0 231.6 32.1C255.9 20.6 284.9 32.7 289.8 56.4C293.9 76.7 280.4 95.4 258.9 99.1C256.0 99.6 246.1 99.8 243.7 99.4zM0.0 51.9L0.0 5.8L34.6 5.9L69.1 6.0L69.2 16.1L69.3 26.3L47.2 26.4L25.1 26.5L25.1 35.1L25.1 43.7L44.7 43.8L64.3 43.9L64.3 53.4L64.3 63.0L44.6 63.1L24.9 63.1L24.9 80.5L24.9 98.0L12.5 98.0L0.0 98.0L0.0 51.9zM152.9 49.0L152.9 0.0L165.2 -0.0L177.5 -0.0L177.4 48.9L177.3 97.8L165.1 97.9L152.9 98.0L152.9 49.0zM183.3 64.7L183.3 31.4L195.4 31.4L207.5 31.4L207.4 64.6L207.3 97.8L195.3 97.9L183.3 98.0L183.3 64.7zM113.0 80.0C128.7 75.3 129.1 52.7 113.6 47.7C102.5 44.2 91.8 52.1 91.8 63.9C91.8 75.4 102.1 83.2 113.0 80.0zM255.3 79.9C272.1 74.7 270.2 49.3 252.8 47.1C240.8 45.6 232.0 55.2 234.2 67.4C235.9 77.0 245.8 82.8 255.3 79.9zM191.6 25.1C185.3 23.0 182.1 18.9 182.1 13.0C182.1 5.4 187.8 0.2 196.2 0.2C214.1 0.2 214.3 24.9 196.4 25.5C194.2 25.6 192.5 25.4 191.6 25.1z"/></svg></a>
+  <button id="gbt" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="glista" hidden><span>Gêneros</span><i data-ico="baixo"></i></button>
+  <a class="ab" href="#baixar" data-baixar>Baixar o app</a>
+</header>
+<div id="glista" role="menu" aria-label="Gêneros" hidden></div>
+
+<main id="conteudo" tabindex="-1">
+
+<!-- Início: a introdução do app, conduzida pela rolagem -->
+<div class="tela" id="t-inicio">
+  <section class="hist" id="hist" aria-label="O Folio em seis cenas">
+    <div class="palco" id="palco">
+      <canvas id="icv" aria-hidden="true"></canvas>
+      <div class="lado e" id="ladoe"></div><div class="lado d" id="ladod"></div>
+      <div class="idots" id="idots" role="group" aria-label="Cenas"></div>
+      <a class="pular" href="#novidades">Pular</a>
+      <div class="isl"><h1>Sua biblioteca, do seu jeito</h1><p>Livros e audiolivros em português, em um só lugar, no seu Android.</p><div class="acoes"><a class="btn" href="#biblioteca">Explorar o catálogo</a><a class="btn dois" href="#recursos">Ver os recursos</a></div></div>
+      <div class="isl"><h2>Leia e ouça no mesmo ponto</h2><p>Nos livros sincronizados, cada palavra acende quando é narrada. Troque entre ler e ouvir sem se perder.</p></div>
+      <div class="isl"><h2>Leve com você, sem internet</h2><p>Toque em baixar e o livro ou audiolivro fica no aparelho, pronto para o ônibus, o avião ou o sítio.</p></div>
+      <div class="isl"><h2>Claro ou escuro?</h2><p>No app, tudo segue a sua escolha. Este site também: experimente.</p><div class="seg" id="tema" role="group" aria-label="Tema do site"><button type="button" data-tema="light">Claro</button><button type="button" data-tema="dark">Escuro</button><button type="button" data-tema="auto">Automático</button></div></div>
+      <div class="isl"><h2>Um pouco por dia</h2><p>Veja sua leitura crescer e defina metas só se quiser.</p></div>
+      <div class="isl"><h2>Escolha por onde começar</h2><p>Estes são alguns dos títulos que esperam por você no app.</p></div>
+    </div>
+  </section>
+
+  <section class="bloco" id="novidades"><div class="sech"><h2>Novidades</h2><a href="#biblioteca">Ver a Biblioteca</a></div><div class="row gdes" data-lista="novos"></div></section>
+
+  <section class="orig" id="orig" data-tom="escuro" hidden><div class="larg"><div class="txt"><h2>Folio Originals</h2><p>Histórias produzidas pelo Folio, com texto e narração.</p></div><div class="ocapas" id="ocapas"></div></div></section>
+
+  <section class="kids"><div class="larg"><div class="txt"><h2>Folio Kids</h2><p>Um modo só para crianças, dentro do mesmo app. O responsável escolhe a idade e protege a saída com uma senha.</p><ul class="fichas"><li>Sem conta</li><li>Sem inteligência artificial</li><li>Sem compartilhamento</li><li>Sem links para fora</li></ul></div>
+    <svg class="pipa" viewBox="0 0 560 420" role="img" aria-label="Uma pipa sobe sobre colinas em direção à Lua"><circle class="k-lua" cx="446" cy="96" r="54"/><circle class="k-cra" cx="430" cy="82" r="9"/><circle class="k-cra" cx="462" cy="112" r="13"/><circle class="k-cra" cx="458" cy="72" r="5"/><path class="k-c1" d="M-1700 420V352C-1100 250-500 400 0 330C90 262 190 268 290 318S470 366 560 300C760 180 1200 300 2200 250V420z"/><path class="k-c2" d="M-1700 420V392C-1000 400-400 420 0 372C120 318 250 344 350 372S500 398 560 366C800 270 1300 380 2200 330V420z"/><path class="k-fio" d="M196 214C150 268 210 300 168 352S92 366 74 384"/><g class="k-p"><path class="k-p1" d="M250 62 330 146 196 214z"/><path class="k-p2" d="M250 62 196 214 156 116z"/><path class="k-p3" d="M156 116 330 146 250 62z" opacity=".28"/><path class="k-v" d="M250 62 196 214M156 116 330 146"/></g><path class="k-l1" d="m170 262 26-12 2 26z"/><path class="k-l2" d="m196 250 26-9-8 25z"/><path class="k-l1" d="m162 336 28-6-6 26z"/><path class="k-l2" d="m190 330 27 2-17 20z"/></svg></div></section>
+
+  <section class="bloco baixar" id="baixar"><img src="icone.png" alt="" width="96" height="96"><h2>Leia e ouça no app</h2><p>Aqui no site você conhece os títulos e os recursos. Para ler e ouvir, use o aplicativo Folio para Android.</p><p id="loja"></p></section>
+
+  <section class="bloco duv" id="duvidas"><h2>Dúvidas comuns</h2>
+    <details><summary>Dá para ler ou ouvir pelo site?</summary><p>Ainda não. O site mostra o catálogo e as funções. A leitura e a audição acontecem no aplicativo.</p></details>
+    <details><summary>Preciso criar uma conta?</summary><p>Não. A conta é opcional e serve para levar sua leitura de um aparelho para outro. Sem ela, tudo fica guardado só no seu aparelho.</p></details>
+    <details><summary>Funciona sem internet?</summary><p>Sim, com os livros e audiolivros que você baixou antes. Eles ficam reunidos em Downloads, no alto da tela.</p></details>
+    <details><summary>Tem anúncios?</summary><p>Não. O Folio não mostra anúncios, não usa identificador de publicidade e não pede a sua localização.</p></details>
+    <details><summary>Em quais aparelhos funciona?</summary><p>Em celulares e tablets com Android.</p></details>
+  </section>
+</div>
+
+<!-- Biblioteca: as mesmas prateleiras do app -->
+<div class="tela topo" id="t-biblioteca" hidden>
+  <h1 class="sovoz" tabindex="-1">Biblioteca</h1>
+  <p class="aviso" data-aviso hidden></p>
+  <div id="bgen" hidden><p class="conta" id="bgn" role="status"></p><div class="grid" id="bgg"></div></div>
+  <div id="bsec">
+    <section class="bloco"><div class="sech"><h2>Novidades</h2></div><div class="row gdes" data-lista="novos"></div></section>
+    <div id="prats"></div>
+    <section class="bloco" id="blidos" hidden><div class="sech"><h2>Mais lidos</h2></div><div class="rank" id="rank"></div></section>
+    <section class="bloco"><div class="sech"><h2>Autores</h2></div><div class="auts" id="auts"></div></section>
+  </div>
+</div>
+
+<!-- Pesquisa -->
+<div class="tela topo" id="t-pesquisa" hidden>
+  <h1 class="sovoz" tabindex="-1">Pesquisa</h1>
+  <div class="lsbw"><label class="lsb"><i data-ico="lupa"></i><input id="busca" type="search" placeholder="Livros, autores ou gêneros" autocomplete="off" enterkeyhint="search" aria-label="Buscar livros, autores ou gêneros"></label></div>
+  <div class="chips" id="chips"></div>
+  <p class="aviso" data-aviso hidden></p>
+  <section id="gsec"><div class="sech"><h2>Gêneros</h2></div><div class="gens" id="gens"></div></section>
+  <div class="sech"><h2 id="rtit">Todos os títulos</h2><span class="conta" id="rn" role="status"></span></div>
+  <div class="grid" id="res"></div><p class="none" id="nada" hidden></p>
+</div>
+
+<!-- Recursos -->
+<div class="tela topo" id="t-recursos" hidden>
+  <header class="tit"><h1 tabindex="-1">Tudo o que o Folio faz</h1><p>Experimente aqui o que dá para mostrar em uma página. O resto está no app.</p></header>
+
+  <section class="rec"><div class="txt"><h2>O texto acompanha a voz</h2><p>A frase narrada ganha destaque e a palavra acende na hora certa. Pare de ouvir no meio do caminho e continue lendo dali.</p>
+    <div class="sinc" id="sinc" aria-label="Demonstração sem som do texto sincronizado"><p id="sinct"></p><div class="sincb"><button type="button" class="tocar" id="sincp" aria-label="Pausar demonstração"></button><span class="barra"><i id="sincf"></i></span><small>Demonstração, sem som</small></div></div></div>
+    <div class="fones dupla"><img class="fone" src="leitura.jpg" width="618" height="1338" loading="lazy" alt="Tela de leitura do Folio, com a palavra narrada em destaque"><img class="fone" src="audio.jpg" width="618" height="1338" loading="lazy" alt="Player do Folio tocando Senhora, de José de Alencar"></div></section>
+
+  <section class="rec inv"><div class="txt"><h2>A página fica como você gosta</h2><p>Mude a letra, o tamanho e o fundo. No app há mais fontes, além de espaçamento, margens e uma cor de fundo sua.</p>
+    <div class="ajuste"><h3 id="aj1">Letra</h3><div class="fonts" id="fonts" role="group" aria-labelledby="aj1"></div><div class="sz"><span class="a1" aria-hidden="true">A</span><input type="range" id="tam" min="15" max="28" value="19" aria-label="Tamanho da letra"><span class="a2" aria-hidden="true">A</span></div><h3 id="aj2">Fundo</h3><div class="fundos" id="fundos" role="group" aria-labelledby="aj2"></div></div></div>
+    <div class="amostra f-tinos" id="amostra"><small>Amostra</small><b>Uma página só sua</b><p>Há quem leia no ônibus, com a letra grande. Há quem leia deitado, com o quarto escuro e a tela quase preta.</p><p>O livro é o mesmo. O que muda é o jeito de chegar até ele, e esse jeito você ajusta quando quiser.</p></div></section>
+
+  <section class="rec"><div class="txt"><h2>Baixe em casa, leia na rua</h2><p>A tela de Downloads mostra o que já está no aparelho, quanto cada livro ocupa e o que mais você pode levar.</p></div><div class="fones"><img class="fone" src="downloads.jpg" width="618" height="1338" loading="lazy" alt="Tela de Downloads do Folio, com livros guardados no aparelho"></div></section>
+
+  <section class="rec inv"><div class="txt"><h2>Converse sobre o livro</h2><p>O Folio AI explica um trecho, resume o que você já leu e cria exercícios para fixar. Por padrão, ele só considera até onde você chegou, para não contar o final.</p><p class="nota">O Folio AI é opcional, precisa de conta e pode errar.</p></div><div class="fones"><img class="fone" src="folio-ai.jpg" width="618" height="1338" loading="lazy" alt="Tela do Folio AI com sugestões de perguntas sobre Senhora"></div></section>
+
+  <section class="mais"><h2>E ainda</h2><ul id="mais"></ul></section>
+  <p class="fimr"><a class="btn" href="#baixar" data-baixar>Baixar o app</a></p>
+</div>
+
+<!-- Ficha do livro -->
+<div class="tela" id="t-livro" hidden>
+  <div class="dbg" id="dbg" aria-hidden="true"><i></i></div>
+  <button class="rdb" id="volta" type="button" aria-label="Voltar"><i data-ico="antes"></i></button>
+  <div class="hero"><div id="dcov"></div><h1 id="dt" tabindex="-1"></h1><p class="au" id="da"></p></div>
+  <div class="det"><p class="sin" id="dd"></p><dl class="meta" id="dmeta"></dl><p class="nota">Leitura e audição disponíveis no aplicativo.</p></div>
+  <section class="bloco" id="dpar"><div class="sech"><h2 id="dptit"></h2></div><div class="row" id="dprow"></div></section>
+</div>
+<noscript><div class="semjs"><p>Este site usa JavaScript para mostrar o catálogo. O Folio é um aplicativo Android de livros e audiolivros em português.</p></div></noscript>
 </main>
-<footer><a href="privacidade.html">Política de privacidade</a><a href="excluir-conta.html">Excluir conta</a><a href="mailto:folioapp.support62@gmail.com">Contato</a></footer>
+
+<footer id="pe"><div><svg viewBox="0 0 318.8 100" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M302.2 99.6C290.9 97.7 286.4 85.6 294.0 77.7C300.7 70.8 313.2 72.5 317.2 80.7C322.0 90.5 313.2 101.5 302.2 99.6zM100.2 99.2C79.2 95.3 65.8 77.8 68.9 58.5C72.5 36.4 97.2 22.8 121.5 29.4C153.8 38.3 158.3 80.5 128.5 95.5C121.2 99.1 108.8 100.7 100.2 99.2zM243.7 99.4C206.4 93.6 198.2 48.0 231.6 32.1C255.9 20.6 284.9 32.7 289.8 56.4C293.9 76.7 280.4 95.4 258.9 99.1C256.0 99.6 246.1 99.8 243.7 99.4zM0.0 51.9L0.0 5.8L34.6 5.9L69.1 6.0L69.2 16.1L69.3 26.3L47.2 26.4L25.1 26.5L25.1 35.1L25.1 43.7L44.7 43.8L64.3 43.9L64.3 53.4L64.3 63.0L44.6 63.1L24.9 63.1L24.9 80.5L24.9 98.0L12.5 98.0L0.0 98.0L0.0 51.9zM152.9 49.0L152.9 0.0L165.2 -0.0L177.5 -0.0L177.4 48.9L177.3 97.8L165.1 97.9L152.9 98.0L152.9 49.0zM183.3 64.7L183.3 31.4L195.4 31.4L207.5 31.4L207.4 64.6L207.3 97.8L195.3 97.9L183.3 98.0L183.3 64.7zM113.0 80.0C128.7 75.3 129.1 52.7 113.6 47.7C102.5 44.2 91.8 52.1 91.8 63.9C91.8 75.4 102.1 83.2 113.0 80.0zM255.3 79.9C272.1 74.7 270.2 49.3 252.8 47.1C240.8 45.6 232.0 55.2 234.2 67.4C235.9 77.0 245.8 82.8 255.3 79.9zM191.6 25.1C185.3 23.0 182.1 18.9 182.1 13.0C182.1 5.4 187.8 0.2 196.2 0.2C214.1 0.2 214.3 24.9 196.4 25.5C194.2 25.6 192.5 25.4 191.6 25.1z"/></svg><p>Livros e audiolivros em português, no Android.</p></div><nav aria-label="Rodapé"><a href="#biblioteca">Biblioteca</a><a href="#recursos">Recursos</a><a href="#duvidas">Dúvidas</a><a href="privacidade.html">Política de privacidade</a><a href="excluir-conta.html">Excluir conta</a><a href="mailto:folioapp.support62@gmail.com">folioapp.support62@gmail.com</a></nav></footer>
+
+<div id="veu" aria-hidden="true"><i></i><i></i></div>
+<div id="dock" data-m="nav"><div id="ilha"><i id="fio" aria-hidden="true"></i>
+  <nav id="nav" aria-label="Principal"><a href="#inicio"><i data-ico="livro"></i>Início</a><a href="#biblioteca"><i data-ico="estante"></i>Biblioteca</a><a href="#pesquisa"><i data-ico="lupa"></i>Pesquisa</a><a href="#recursos"><i data-ico="faisca"></i>Recursos</a></nav>
+  <div id="acts"><a class="btn" href="#baixar">Ler no app</a><a class="cta2" id="dmesmo" href="#biblioteca"><i data-ico="estante"></i>Biblioteca</a></div></div></div>
+
+<script src="cena.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
