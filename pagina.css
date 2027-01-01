@@ -18,6 +18,7 @@ input[type=email],input[type=password]{display:block;width:100%;min-height:3rem;
 .ck{display:flex;gap:.75rem;align-items:flex-start;font-weight:400;line-height:1.45;min-height:2.75rem}.ck input{flex:none;width:1.35rem;height:1.35rem;margin:.05rem 0 0;accent-color:var(--pri)}
 button{width:100%;min-height:3.1rem;border:0;border-radius:99px;background:var(--pri);color:var(--pritx);font:600 1rem Inter,system-ui,sans-serif;cursor:pointer}button:disabled{opacity:.55;cursor:default}
 :is(a,button,input):focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+#titulo{font:600 clamp(1.9rem,7.6vw,2.6rem)/1.1 Inter,system-ui,sans-serif;letter-spacing:-.03em}.bt{display:flex;align-items:center;justify-content:center;min-height:3.4rem;border-radius:99px;background:var(--pri);color:var(--pritx);font-weight:600;text-decoration:none}
 .sec{background:none;color:var(--tx);border:1px solid var(--cam)}.caixa b{overflow-wrap:anywhere}
 .erro{color:var(--mal);font-weight:600;font-size:.9375rem;margin:0 0 .9rem}.erro:empty{display:none}.feito{color:var(--ok)}
 nav a{display:block;padding:1rem 0;border-bottom:1px solid var(--lin);font-weight:600;text-decoration:none}nav a small{display:block;font-weight:400;font-size:.9375rem;color:var(--tx2)}
